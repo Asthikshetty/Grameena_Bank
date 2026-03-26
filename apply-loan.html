@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Loan – Grameen Vikas Bank</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon">🌾</div>
+    <div>
+      <div class="bank-name">Grameen Vikas Bank</div>
+      <div class="bank-sub">Rural Development Finance</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="schemes.html">Schemes</a></li>
+    <li><a href="apply-loan.html" class="active">Apply Loan</a></li>
+    <li><a href="emi-calculator.html">EMI Calculator</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <a href="apply-loan.html" class="nav-cta">Apply Now →</a>
+</nav>
+
+<div class="page-hero small-hero">
+  <h1>Loan Application</h1>
+  <p>Fill in your details. Our team will contact you within 24 hours.</p>
+</div>
+
+<section class="section apply-section">
+  <div class="apply-layout">
+
+    <div class="apply-info">
+      <h2>Why Apply Online?</h2>
+      <div class="apply-benefit"><span class="tick">⚡</span><div><strong>Fast Processing</strong><p>Applications reviewed within 24 hours by our loan officers.</p></div></div>
+      <div class="apply-benefit"><span class="tick">📱</span><div><strong>Real-time SMS Updates</strong><p>Track your application status via SMS & WhatsApp.</p></div></div>
+      <div class="apply-benefit"><span class="tick">🏠</span><div><strong>Doorstep Service</strong><p>Field officer visits your location for verification.</p></div></div>
+      <div class="apply-benefit"><span class="tick">🔒</span><div><strong>Secure & Confidential</strong><p>256-bit encryption. Your data is safe with us.</p></div></div>
+
+      <div class="helpline-box">
+        <strong>Need Help?</strong>
+        <p>Call our toll-free helpline:</p>
+        <div class="helpline-num">1800-XXX-XXXX</div>
+        <p>Mon–Sat, 9 AM – 6 PM</p>
+      </div>
+    </div>
+
+    <div class="apply-form-wrap">
+      <!-- STEP PROGRESS -->
+      <div class="step-progress">
+        <div class="prog-step active" id="prog1">
+          <div class="prog-num">1</div><span>Personal Info</span>
+        </div>
+        <div class="prog-line"></div>
+        <div class="prog-step" id="prog2">
+          <div class="prog-num">2</div><span>Loan Details</span>
+        </div>
+        <div class="prog-line"></div>
+        <div class="prog-step" id="prog3">
+          <div class="prog-num">3</div><span>Documents</span>
+        </div>
+      </div>
+
+      <!-- FORM STEP 1 -->
+      <div class="form-step active" id="step1">
+        <h3>Personal Information</h3>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Full Name (as per Aadhaar)</label>
+            <input type="text" placeholder="e.g. Ramesh Kumar Patil">
+          </div>
+          <div class="form-group">
+            <label>Aadhaar Number</label>
+            <input type="text" placeholder="XXXX XXXX XXXX" maxlength="14" id="aadhaar">
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="10-digit number" maxlength="10">
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Village / Town</label>
+            <input type="text" placeholder="e.g. Chincholi, Gulbarga">
+          </div>
+          <div class="form-group">
+            <label>District</label>
+            <input type="text" placeholder="e.g. Kalaburagi">
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <select>
+              <option>Karnataka</option>
+              <option>Maharashtra</option>
+              <option>Andhra Pradesh</option>
+              <option>Telangana</option>
+              <option>Tamil Nadu</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextStep(2)">Next: Loan Details →</button>
+      </div>
+
+      <!-- FORM STEP 2 -->
+      <div class="form-step" id="step2">
+        <h3>Loan Details</h3>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Loan Scheme</label>
+            <select>
+              <option value="">Select Loan Type</option>
+              <option>Crop Loan (Kisan Credit Card)</option>
+              <option>Dairy & Animal Husbandry Loan</option>
+              <option>Farm Equipment Loan</option>
+              <option>Rural Housing Loan</option>
+              <option>SHG / MSME Loan</option>
+              <option>Irrigation & Land Development Loan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Loan Amount Required (₹)</label>
+            <input type="number" placeholder="e.g. 150000" id="loanAmt">
+          </div>
+          <div class="form-group">
+            <label>Repayment Tenure (Years)</label>
+            <select id="tenureYrs">
+              <option>1</option><option>2</option><option>3</option>
+              <option>5</option><option>7</option><option>10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Annual Income (₹)</label>
+            <input type="number" placeholder="e.g. 250000">
+          </div>
+          <div class="form-group">
+            <label>Land Holding (Acres)</label>
+            <input type="number" placeholder="e.g. 5">
+          </div>
+          <div class="form-group full">
+            <label>Purpose of Loan</label>
+            <textarea rows="3" placeholder="Briefly describe what you will use the loan for..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;">
+          <button class="btn-outline" onclick="nextStep(1)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(3)">Next: Upload Documents →</button>
+        </div>
+      </div>
+
+      <!-- FORM STEP 3 -->
+      <div class="form-step" id="step3">
+        <h3>Upload Documents</h3>
+        <div class="doc-uploads">
+          <div class="doc-upload-item">
+            <div class="doc-label">📄 Aadhaar Card (Front & Back)</div>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+          <div class="doc-upload-item">
+            <div class="doc-label">🏦 Bank Passbook / Statement</div>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+          <div class="doc-upload-item">
+            <div class="doc-label">🌾 Land Records / 7/12 Extract</div>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+          <div class="doc-upload-item">
+            <div class="doc-label">📸 Passport-size Photograph</div>
+            <input type="file" accept=".jpg,.jpeg,.png">
+          </div>
+          <div class="doc-upload-item">
+            <div class="doc-label">📑 Any Other Relevant Document</div>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+        <div class="terms-check">
+          <input type="checkbox" id="terms">
+          <label for="terms">I confirm that all information provided is accurate. I agree to the bank's <a href="#">Terms & Conditions</a>.</label>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+          <button class="btn-outline" onclick="nextStep(2)">← Back</button>
+          <button class="btn-primary" onclick="submitForm()">✅ Submit Application</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="form-step" id="stepSuccess">
+        <div class="success-box">
+          <div class="success-icon">🎉</div>
+          <h2>Application Submitted!</h2>
+          <p>Your application ID is <strong id="appId"></strong></p>
+          <p>Our loan officer will call you within <strong>24 hours</strong> on your registered mobile number.</p>
+          <p>You will also receive an SMS confirmation shortly.</p>
+          <a href="index.html" class="btn-primary" style="margin-top:1.5rem;display:inline-block;">← Back to Home</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2025 Grameen Vikas Bank. RBI Licensed. NABARD Partner. | All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

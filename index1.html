@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rural Development Bank | Demo App</title>
+  <style>
+    /* =========================================
+       CSS STYLES
+       ========================================= */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    :root {
+      --primary: #0a3d62; /* Deep Blue */
+      --secondary: #27ae60; /* Farmer Green */
+      --bg-light: #f8f9fa;
+      --text-dark: #2c3e50;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+    }
+
+    /* Navigation */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header h2 { margin: 0; font-size: 24px; cursor: pointer; }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      margin-left: 20px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: color 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    nav button:hover, nav button.active { color: var(--secondary); }
+
+    /* Hide sections by default */
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 20px;
+      background: linear-gradient(rgba(10, 61, 98, 0.9), rgba(10, 61, 98, 0.8)), url('https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+    .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+
+    /* Buttons */
+    .btn {
+      background: var(--secondary);
+      color: white;
+      padding: 12px 28px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+      display: inline-block;
+    }
+
+    .btn:hover { background: #219150; }
+
+    /* Cards Layout */
+    .section-title { text-align: center; padding: 40px 0 10px; }
+    .cards {
+      display: flex;
+      gap: 20px;
+      padding: 20px 50px 60px;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      flex: 1;
+      max-width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--secondary);
+    }
+
+    /* Forms & Calculators */
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Admin Table */
+    .admin-container { max-width: 1000px; margin: 40px auto; padding: 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: var(--primary); color: white; }
+    tr:hover { background-color: #f1f2f6; }
+    .badge { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    .badge.pending { background: #f1c40f; color: #000; }
+    .badge.approved { background: var(--secondary); color: white; }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2 onclick="navigate('home')">🌾 RDB Portal</h2>
+    <nav>
+      <button onclick="navigate('home')" id="nav-home" class="active">Home</button>
+      <button onclick="navigate('apply')" id="nav-apply">Apply Loan</button>
+      <button onclick="navigate('emi')" id="nav-emi">EMI Calculator</button>
+      <button onclick="navigate('admin')" id="nav-admin" style="color: #f1c40f;">Admin Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="view-section active">
+      <div class="hero">
+        <h1>Empowering Farmers Through Digital Banking</h1>
+        <p>Easy application. Transparent processing. Faster approval for rural growth.</p>
+        <br>
+        <button onclick="navigate('apply')" class="btn">Apply for a Loan Today</button>
+      </div>
+
+      <h2 class="section-title">Our Dedicated Loan Schemes</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>🚜 Crop Loan</h3>
+          <p>Seasonal agricultural operations made easy with low interest rates.</p>
+        </div>
+        <div class="card">
+          <h3>🐄 Dairy Loan</h3>
+          <p>Financial support for purchasing cattle and dairy equipment.</p>
+        </div>
+        <div class="card">
+          <h3>⚙️ Equipment Loan</h3>
+          <p>Upgrade your farming with modern tractors and harvesters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply" class="view-section">
+      <div class="container">
+        <h2>Secure Loan Application Form</h2>
+        <p style="color: #7f8c8d; margin-bottom: 20px;">Fill out the details below. All data is encrypted end-to-end.</p>
+        
+        <form id="loanForm" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter as per Aadhaar" required>
+          </div>
+          <div class="form-group">
+            <label>Aadhaar Number</label>
+            <input type="text" placeholder="12-digit number" required pattern="\d{12}">
+          </div>
+          <div class="form-group">
+            <label>Loan Type</label>
+            <select required>
+              <option value="">Select Scheme...</option>
+              <option>Crop Loan</option>
+              <option>Dairy Loan</option>
+              <option>Equipment Loan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Required Loan Amount (₹)</label>
+            <input type="number" placeholder="e.g. 50000" required>
+          </div>
+          <div class="form-group">
+            <label>Upload Land Documents / ID</label>
+            <input type="file" required>
+          </div>
+          
+          <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="emi" class="view-section">
+      <div class="container">
+        <h2>Smart EMI Calculator</h2>
+        <p style="color: #7f8c8d; margin-bottom: 20px;">Plan your finances with complete transparency.</p>
+        
+        <div class="form-group">
+          <label>Loan Amount (₹)</label>
+          <input type="number" id="amount" placeholder="e.g. 100000">
+        </div>
+        <div class="form-group">
+          <label>Annual Interest Rate (%)</label>
+          <input type="number" id="rate" placeholder="e.g. 7.5">
+        </div>
+        <div class="form-group">
+          <label>Loan Tenure (Years)</label>
+          <input type="number" id="years" placeholder="e.g. 5">
+        </div>
+        
+        <button onclick="calculateEMI()" class="btn" style="width: 100%;">Calculate EMI</button>
+
+        <div id="resultBox" style="display:none; margin-top: 20px; padding: 15px; background: #e8f8f5; border-left: 4px solid var(--secondary); border-radius: 4px;">
+          <h3 id="resultText" style="margin: 0; color: var(--primary);"></h3>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="view-section">
+      <div class="admin-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2>Live Application Queue</h2>
+          <button class="btn" onclick="alert('Demo: Report exported successfully!')">Export to Excel</button>
+        </div>
+
+        <table>
+          <tr>
+            <th>Application ID</th>
+            <th>Farmer Name</th>
+            <th>Loan Category</th>
+            <th>Requested Amount</th>
+            <th>Date Submitted</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          <tr>
+            <td>RDB-84729</td>
+            <td>Ramesh Kumar</td>
+            <td>Tractor Loan</td>
+            <td>₹ 5,50,000</td>
+            <td>Today, 09:30 AM</td>
+            <td><span class="badge pending">Pending Review</span></td>
+            <td><a href="#" style="color: var(--primary);">View Docs</a></td>
+          </tr>
+          <tr>
+            <td>RDB-19283</td>
+            <td>Suresh Patel</td>
+            <td>Crop Loan</td>
+            <td>₹ 1,20,000</td>
+            <td>Yesterday</td>
+            <td><span class="badge approved">Approved</span></td>
+            <td><a href="#" style="color: var(--primary);">View Docs</a></td>
+          </tr>
+           <tr>
+            <td>RDB-55612</td>
+            <td>Anita Devi</td>
+            <td>Dairy Loan</td>
+            <td>₹ 80,000</td>
+            <td>Yesterday</td>
+            <td><span class="badge approved">Approved</span></td>
+            <td><a href="#" style="color: var(--primary);">View Docs</a></td>
+          </tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Secure Digital Banking Solution | Demo Prototype</p>
+  </footer>
+
+  <script>
+    // 1. Navigation Logic (Single Page App approach)
+    function navigate(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('.view-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      // Remove active class from all nav buttons
+      document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Show the selected section
+      document.getElementById(sectionId).classList.add('active');
+      // Highlight the active nav button
+      document.getElementById('nav-' + sectionId).classList.add('active');
+    }
+
+    // 2. Form Submission Logic
+    function submitForm(event) {
+      event.preventDefault(); // Prevents the page from refreshing
+      alert("✅ Application Submitted Successfully!\n\nReference ID: RDB-" + Math.floor(Math.random() * 100000) + "\nThe branch manager will review this shortly.");
+      document.getElementById("loanForm").reset();
+      navigate('home'); // Redirect back to home after applying
+    }
+
+    // 3. EMI Calculation Logic
+    function calculateEMI() {
+      let P = parseFloat(document.getElementById("amount").value);
+      let R = parseFloat(document.getElementById("rate").value) / 12 / 100;
+      let N = parseFloat(document.getElementById("years").value) * 12;
+
+      if(!P || !R || !N) {
+          alert("Please enter valid numbers in all fields.");
+          return;
+      }
+
+      let EMI = (P * R * Math.pow(1+R, N)) / (Math.pow(1+R, N) - 1);
+      
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("resultText").innerText = "Estimated Monthly EMI: ₹" + EMI.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>

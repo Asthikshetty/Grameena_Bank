@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMI Calculator – Grameen Vikas Bank</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon">🌾</div>
+    <div>
+      <div class="bank-name">Grameen Vikas Bank</div>
+      <div class="bank-sub">Rural Development Finance</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="schemes.html">Schemes</a></li>
+    <li><a href="apply-loan.html">Apply Loan</a></li>
+    <li><a href="emi-calculator.html" class="active">EMI Calculator</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <a href="apply-loan.html" class="nav-cta">Apply Now →</a>
+</nav>
+
+<div class="page-hero small-hero">
+  <h1>EMI Calculator</h1>
+  <p>Plan your loan repayment before you apply.</p>
+</div>
+
+<section class="section emi-section">
+  <div class="emi-layout">
+    <div class="emi-calc-box">
+      <h2>Calculate Your Monthly EMI</h2>
+
+      <div class="calc-field">
+        <label>Loan Amount (₹)</label>
+        <div class="range-wrap">
+          <input type="range" id="amtRange" min="10000" max="2500000" step="5000" value="150000" oninput="syncAndCalc('amt')">
+          <div class="range-value-row">
+            <input type="number" id="amtInput" value="150000" oninput="syncAndCalc('amtInput')">
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label>Interest Rate (% per annum)</label>
+        <div class="range-wrap">
+          <input type="range" id="rateRange" min="5" max="18" step="0.1" value="8.5" oninput="syncAndCalc('rate')">
+          <div class="range-value-row">
+            <input type="number" id="rateInput" value="8.5" step="0.1" oninput="syncAndCalc('rateInput')">
+            <span>%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label>Loan Tenure (Years)</label>
+        <div class="range-wrap">
+          <input type="range" id="tenureRange" min="1" max="20" step="1" value="3" oninput="syncAndCalc('tenure')">
+          <div class="range-value-row">
+            <input type="number" id="tenureInput" value="3" oninput="syncAndCalc('tenureInput')">
+            <span>yrs</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary full-width" onclick="calculateEMI()">Calculate EMI</button>
+
+      <div class="emi-results" id="emiResults">
+        <div class="emi-result-item primary">
+          <div class="emi-label">Monthly EMI</div>
+          <div class="emi-value" id="emiMonthly">—</div>
+        </div>
+        <div class="emi-result-item">
+          <div class="emi-label">Total Interest Payable</div>
+          <div class="emi-value sm" id="emiInterest">—</div>
+        </div>
+        <div class="emi-result-item">
+          <div class="emi-label">Total Amount Payable</div>
+          <div class="emi-value sm" id="emiTotal">—</div>
+        </div>
+      </div>
+
+      <div class="pie-wrap" id="pieWrap" style="display:none">
+        <canvas id="pieChart" width="220" height="220"></canvas>
+        <div class="pie-legend">
+          <div><span class="legend-dot" style="background:#1a5c2e"></span> Principal</div>
+          <div><span class="legend-dot" style="background:#e8a44a"></span> Interest</div>
+        </div>
+      </div>
+
+      <a href="apply-loan.html" class="btn-outline full-width" style="margin-top:1rem;text-align:center;display:block;">Apply for this Loan →</a>
+    </div>
+
+    <!-- AMORTIZATION TABLE -->
+    <div class="amort-box" id="amortBox" style="display:none">
+      <h3>Repayment Schedule</h3>
+      <div class="table-wrap">
+        <table class="amort-table" id="amortTable">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>EMI</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="amortBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- RATE COMPARISON -->
+  <div class="rate-compare">
+    <h3>Compare Loan Schemes</h3>
+    <div class="compare-grid">
+      <div class="compare-card" onclick="setRate(7)">
+        <div class="comp-scheme">🌾 Crop Loan</div>
+        <div class="comp-rate">7% p.a.</div>
+        <div class="comp-action">Use this rate</div>
+      </div>
+      <div class="compare-card" onclick="setRate(8.5)">
+        <div class="comp-scheme">🐄 Dairy Loan</div>
+        <div class="comp-rate">8.5% p.a.</div>
+        <div class="comp-action">Use this rate</div>
+      </div>
+      <div class="compare-card" onclick="setRate(9)">
+        <div class="comp-scheme">🚜 Equipment Loan</div>
+        <div class="comp-rate">9% p.a.</div>
+        <div class="comp-action">Use this rate</div>
+      </div>
+      <div class="compare-card" onclick="setRate(8)">
+        <div class="comp-scheme">🏡 Housing Loan</div>
+        <div class="comp-rate">8% p.a.</div>
+        <div class="comp-action">Use this rate</div>
+      </div>
+      <div class="compare-card" onclick="setRate(6.5)">
+        <div class="comp-scheme">🧺 SHG Loan</div>
+        <div class="comp-rate">6.5% p.a.</div>
+        <div class="comp-action">Use this rate</div>
+      </div>
+      <div class="compare-card" onclick="setRate(7.5)">
+        <div class="comp-scheme">💧 Irrigation Loan</div>
+        <div class="comp-rate">7.5% p.a.</div>
+        <div class="comp-action">Use this rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2025 Grameen Vikas Bank. RBI Licensed. NABARD Partner. | All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

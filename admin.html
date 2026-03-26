@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – Grameen Vikas Bank</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+<!-- LOGIN SCREEN -->
+<div class="admin-login-overlay" id="loginOverlay">
+  <div class="admin-login-box">
+    <div class="logo-icon large">🌾</div>
+    <h2>Admin Login</h2>
+    <p>Grameen Vikas Bank – Staff Portal</p>
+    <div class="form-group full" style="margin-top:1.5rem">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="admin" value="admin">
+    </div>
+    <div class="form-group full">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••" value="admin123">
+    </div>
+    <button class="btn-primary full-width" onclick="doLogin()" style="margin-top:1rem">Login to Dashboard</button>
+    <p class="login-hint">Demo credentials: admin / admin123</p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="admin-layout" id="adminDash" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-icon">🌾</div>
+      <div>
+        <div class="bank-name small">Grameen Vikas</div>
+        <div class="bank-sub">Admin Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-link active" onclick="showTab('dashboard')">📊 Dashboard</a>
+      <a href="#" class="sidebar-link" onclick="showTab('applications')">📋 Applications</a>
+      <a href="#" class="sidebar-link" onclick="showTab('approved')">✅ Approved</a>
+      <a href="#" class="sidebar-link" onclick="showTab('rejected')">❌ Rejected</a>
+      <a href="#" class="sidebar-link" onclick="showTab('borrowers')">👥 Borrowers</a>
+      <a href="#" class="sidebar-link" onclick="showTab('reports')">📈 Reports</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="admin-user">
+        <div class="admin-avatar">RK</div>
+        <div>
+          <div class="admin-name">Ravi Kumar</div>
+          <div class="admin-role">Branch Manager</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="topbar-right">
+        <div class="notif">🔔 <span class="badge">3</span></div>
+        <div class="today-date" id="todayDate"></div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD TAB -->
+    <div id="tab-dashboard" class="tab-content active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon">📋</div>
+          <div class="kpi-num">24</div>
+          <div class="kpi-label">Total Applications</div>
+          <div class="kpi-change green">+5 this week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">⏳</div>
+          <div class="kpi-num">8</div>
+          <div class="kpi-label">Pending Review</div>
+          <div class="kpi-change orange">Action needed</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">✅</div>
+          <div class="kpi-num">14</div>
+          <div class="kpi-label">Approved Loans</div>
+          <div class="kpi-change green">₹18.6 Lakh total</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-num">₹1.86Cr</div>
+          <div class="kpi-label">Disbursed (FY25)</div>
+          <div class="kpi-change green">↑ 22% vs last year</div>
+        </div>
+      </div>
+
+      <div class="dash-lower">
+        <div class="recent-apps">
+          <div class="table-header-row">
+            <h3>Recent Applications</h3>
+            <a href="#" onclick="showTab('applications')">View All →</a>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Applicant</th><th>Scheme</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ramesh Kumar</td><td>Crop Loan</td><td>₹1,50,000</td><td><span class="status pending">Pending</span></td><td>25 Jul</td></tr>
+              <tr><td>Meena Devi</td><td>Dairy Loan</td><td>₹2,00,000</td><td><span class="status approved">Approved</span></td><td>24 Jul</td></tr>
+              <tr><td>Suresh Patil</td><td>Equipment</td><td>₹5,00,000</td><td><span class="status approved">Approved</span></td><td>23 Jul</td></tr>
+              <tr><td>Lakshmi Bai</td><td>Housing Loan</td><td>₹8,00,000</td><td><span class="status review">In Review</span></td><td>22 Jul</td></tr>
+              <tr><td>Govind Rao</td><td>SHG Loan</td><td>₹75,000</td><td><span class="status rejected">Rejected</span></td><td>20 Jul</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="scheme-dist">
+          <h3>Applications by Scheme</h3>
+          <div class="dist-item"><div class="dist-label">🌾 Crop Loan</div><div class="dist-bar-wrap"><div class="dist-bar" style="width:65%"></div></div><span>8</span></div>
+          <div class="dist-item"><div class="dist-label">🐄 Dairy Loan</div><div class="dist-bar-wrap"><div class="dist-bar" style="width:40%"></div></div><span>5</span></div>
+          <div class="dist-item"><div class="dist-label">🚜 Equipment</div><div class="dist-bar-wrap"><div class="dist-bar" style="width:30%"></div></div><span>4</span></div>
+          <div class="dist-item"><div class="dist-label">🏡 Housing</div><div class="dist-bar-wrap"><div class="dist-bar" style="width:24%"></div></div><span>3</span></div>
+          <div class="dist-item"><div class="dist-label">🧺 SHG/MSME</div><div class="dist-bar-wrap"><div class="dist-bar" style="width:16%"></div></div><span>2</span></div>
+          <div class="dist-item"><div class="dist-label">💧 Irrigation</div><div class="dist-bar-wrap"><div class="dist-bar" style="width:16%"></div></div><span>2</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPLICATIONS TAB -->
+    <div id="tab-applications" class="tab-content">
+      <div class="table-toolbar">
+        <input type="text" placeholder="🔍 Search by name, scheme..." id="searchBox" oninput="filterTable()">
+        <select id="statusFilter" onchange="filterTable()">
+          <option value="">All Status</option>
+          <option>Pending</option>
+          <option>In Review</option>
+          <option>Approved</option>
+          <option>Rejected</option>
+        </select>
+      </div>
+      <table class="admin-table full" id="appTable">
+        <thead>
+          <tr><th>App ID</th><th>Applicant</th><th>Village</th><th>Scheme</th><th>Amount</th><th>Applied On</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="appTableBody">
+          <tr><td>#GVB001</td><td>Ramesh Kumar</td><td>Chincholi</td><td>Crop Loan</td><td>₹1,50,000</td><td>25 Jul 2025</td><td><span class="status pending">Pending</span></td><td><button class="action-btn approve" onclick="changeStatus(this,'Approved')">Approve</button> <button class="action-btn reject" onclick="changeStatus(this,'Rejected')">Reject</button></td></tr>
+          <tr><td>#GVB002</td><td>Meena Devi</td><td>Raichur</td><td>Dairy Loan</td><td>₹2,00,000</td><td>24 Jul 2025</td><td><span class="status approved">Approved</span></td><td><button class="action-btn view">View Docs</button></td></tr>
+          <tr><td>#GVB003</td><td>Suresh Patil</td><td>Bidar</td><td>Equipment Loan</td><td>₹5,00,000</td><td>23 Jul 2025</td><td><span class="status approved">Approved</span></td><td><button class="action-btn view">View Docs</button></td></tr>
+          <tr><td>#GVB004</td><td>Lakshmi Bai</td><td>Yadgir</td><td>Housing Loan</td><td>₹8,00,000</td><td>22 Jul 2025</td><td><span class="status review">In Review</span></td><td><button class="action-btn approve" onclick="changeStatus(this,'Approved')">Approve</button> <button class="action-btn reject" onclick="changeStatus(this,'Rejected')">Reject</button></td></tr>
+          <tr><td>#GVB005</td><td>Govind Rao</td><td>Koppal</td><td>SHG Loan</td><td>₹75,000</td><td>20 Jul 2025</td><td><span class="status rejected">Rejected</span></td><td><button class="action-btn view">View</button></td></tr>
+          <tr><td>#GVB006</td><td>Anitha Kumari</td><td>Bellary</td><td>Irrigation Loan</td><td>₹3,50,000</td><td>18 Jul 2025</td><td><span class="status pending">Pending</span></td><td><button class="action-btn approve" onclick="changeStatus(this,'Approved')">Approve</button> <button class="action-btn reject" onclick="changeStatus(this,'Rejected')">Reject</button></td></tr>
+          <tr><td>#GVB007</td><td>Bheemanna S.</td><td>Shorapur</td><td>Crop Loan</td><td>₹1,00,000</td><td>17 Jul 2025</td><td><span class="status pending">Pending</span></td><td><button class="action-btn approve" onclick="changeStatus(this,'Approved')">Approve</button> <button class="action-btn reject" onclick="changeStatus(this,'Rejected')">Reject</button></td></tr>
+          <tr><td>#GVB008</td><td>Parvathi Devi</td><td>Gangavathi</td><td>Dairy Loan</td><td>₹2,50,000</td><td>15 Jul 2025</td><td><span class="status review">In Review</span></td><td><button class="action-btn approve" onclick="changeStatus(this,'Approved')">Approve</button> <button class="action-btn reject" onclick="changeStatus(this,'Rejected')">Reject</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- APPROVED TAB -->
+    <div id="tab-approved" class="tab-content">
+      <h3 style="margin-bottom:1rem;color:#1a5c2e;">✅ Approved Loans</h3>
+      <table class="admin-table full">
+        <thead><tr><th>App ID</th><th>Borrower</th><th>Scheme</th><th>Amount</th><th>Approved On</th><th>Disbursed</th></tr></thead>
+        <tbody>
+          <tr><td>#GVB002</td><td>Meena Devi</td><td>Dairy Loan</td><td>₹2,00,000</td><td>24 Jul 2025</td><td><span class="status approved">Yes</span></td></tr>
+          <tr><td>#GVB003</td><td>Suresh Patil</td><td>Equipment Loan</td><td>₹5,00,000</td><td>23 Jul 2025</td><td><span class="status approved">Yes</span></td></tr>
+          <tr><td>#GVB009</td><td>Narsimha Rao</td><td>Crop Loan</td><td>₹1,25,000</td><td>15 Jul 2025</td><td><span class="status approved">Yes</span></td></tr>
+          <tr><td>#GVB010</td><td>Shantabai M.</td><td>Housing Loan</td><td>₹10,00,000</td><td>10 Jul 2025</td><td><span class="status review">Pending</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- REJECTED TAB -->
+    <div id="tab-rejected" class="tab-content">
+      <h3 style="margin-bottom:1rem;color:#c0392b;">❌ Rejected Applications</h3>
+      <table class="admin-table full">
+        <thead><tr><th>App ID</th><th>Applicant</th><th>Scheme</th><th>Amount</th><th>Reason</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr><td>#GVB005</td><td>Govind Rao</td><td>SHG Loan</td><td>₹75,000</td><td>Incomplete documents</td><td>20 Jul 2025</td></tr>
+          <tr><td>#GVB011</td><td>Raju Verma</td><td>Equipment Loan</td><td>₹15,00,000</td><td>Loan amount exceeds eligibility</td><td>12 Jul 2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BORROWERS TAB -->
+    <div id="tab-borrowers" class="tab-content">
+      <h3 style="margin-bottom:1rem;">👥 Active Borrowers</h3>
+      <table class="admin-table full">
+        <thead><tr><th>Name</th><th>Village</th><th>Scheme</th><th>Loan Amt</th><th>EMI</th><th>Next Due</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Meena Devi</td><td>Raichur</td><td>Dairy Loan</td><td>₹2,00,000</td><td>₹4,380</td><td>01 Aug 2025</td><td><span class="status approved">Regular</span></td></tr>
+          <tr><td>Suresh Patil</td><td>Bidar</td><td>Equipment</td><td>₹5,00,000</td><td>₹9,500</td><td>01 Aug 2025</td><td><span class="status approved">Regular</span></td></tr>
+          <tr><td>Narsimha Rao</td><td>Koppal</td><td>Crop Loan</td><td>₹1,25,000</td><td>₹3,200</td><td>01 Aug 2025</td><td><span class="status pending">Overdue</span></td></tr>
+          <tr><td>Shantabai M.</td><td>Gulbarga</td><td>Housing</td><td>₹10,00,000</td><td>₹12,400</td><td>01 Aug 2025</td><td><span class="status approved">Regular</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- REPORTS TAB -->
+    <div id="tab-reports" class="tab-content">
+      <h3 style="margin-bottom:1.5rem;">📈 Monthly Summary – July 2025</h3>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-icon">📋</div><div class="kpi-num">24</div><div class="kpi-label">Total Applications</div></div>
+        <div class="kpi-card"><div class="kpi-icon">✅</div><div class="kpi-num">14</div><div class="kpi-label">Approved</div></div>
+        <div class="kpi-card"><div class="kpi-icon">❌</div><div class="kpi-num">2</div><div class="kpi-label">Rejected</div></div>
+        <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-num">₹42.5L</div><div class="kpi-label">Total Disbursed</div></div>
+      </div>
+      <div style="margin-top:2rem;padding:2rem;background:var(--surface);border-radius:12px;">
+        <strong>Export Reports:</strong>
+        <div style="display:flex;gap:1rem;margin-top:1rem;">
+          <button class="btn-outline sm">📄 Export PDF</button>
+          <button class="btn-outline sm">📊 Export Excel</button>
+          <button class="btn-outline sm">📧 Email Report</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
